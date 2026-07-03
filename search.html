@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Box</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f4f4f4;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    color:#4285F4;
+    font-size:50px;
+}
+
+input{
+    width:400px;
+    max-width:90%;
+    padding:15px;
+    font-size:18px;
+    border-radius:30px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    font-size:18px;
+    background:#4285F4;
+    color:white;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#3367d6;
+}
+
+#msg{
+    margin-top:20px;
+    color:green;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Search</h1>
+
+<form id="searchForm">
+
+<input
+type="text"
+id="search"
+name="search"
+placeholder="Search here..."
+required>
+
+<br>
+
+<button type="submit">Search</button>
+
+</form>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+document.getElementById("searchForm").addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+let text=document.getElementById("search").value;
+
+let response=await fetch("https://formspree.io/f/mbdvpbyb",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"Accept":"application/json"
+},
+
+body:JSON.stringify({
+search:text
+})
+
+});
+
+if(response.ok){
+
+document.getElementById("msg").innerHTML="You searched: <b>"+text+"</b>";
+
+document.getElementById("searchForm").reset();
+
+}else{
+
+document.getElementById("msg").innerHTML="Submission Failed.";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
